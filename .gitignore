@@ -3,6 +3,8 @@ __pycache__/
 .venv/
 dist/
 build/
+packaging/release/
+*.zip
 *.egg-info/
 .env
 source/

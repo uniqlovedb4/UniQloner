@@ -34,6 +34,40 @@ by **UniQ**.
 copied, and nothing is forwarded or mirrored. This tool copies guild structure
 only.
 
+## Download (no Python required)
+
+Prebuilt binaries: <https://github.com/uniqlovedb4/UniQloner/releases/latest>
+
+| Asset | Who this is for |
+| --- | --- |
+| `UniQloner-v*-windows-x64.zip` | Windows 10 or 11, 64-bit. Extract, double-click the `.bat`. |
+| `UniQloner-v*-linux-x64.zip` | Linux x86-64 (and `linux-arm64` on 64-bit ARM). Extract, `chmod +x`, run the binary. |
+
+### Windows
+
+1. Download the `windows-x64` zip and extract it anywhere you can write, such as
+   `C:\Users\<you>\Desktop\UniQloner`. Do not run the exe from inside the zip.
+2. Copy `.env.example` to `.env` and paste your user token after `DISCORD_TOKEN=`.
+3. Open the extracted folder in File Explorer, click the address bar, type `cmd`,
+   press Enter, then run `UniQloner.bat --help`. If SmartScreen appears, click
+   **More info** → **Run anyway**. The exe is unsigned.
+4. Run `UniQloner.bat validate --source <id> --dest <id>` and confirm both server
+   names are the ones you expect.
+5. Run `UniQloner.bat clone --source <id> --dest <id> --dry-run`, read the plan,
+   then run the same command without `--dry-run`.
+
+### Linux
+
+1. Unzip the archive and `cd` into the folder it created.
+2. `chmod +x UniQloner`
+3. `./UniQloner validate --source <id> --dest <id>` — this is the frozen binary, no
+   virtualenv and no Python install involved.
+
+Prefer the source install? See [Install](#install) below.
+
+**Token required:** a Discord *user* token, not a bot token — the reasoning is in
+the [token paragraph under Install](#install).
+
 ## Install
 
 Requires Python 3.11 or newer.
@@ -103,3 +137,11 @@ MIT — see [LICENSE](LICENSE).
 Copyright (c) 2026 UniQ.
 
 Based on `SakshL/Discord-Server-Cloner` by SakshL (NotSaksh), also MIT licensed.
+
+## Building a release
+
+For maintainers, not end users. On Windows run `pwsh packaging/build.ps1`; on Linux
+or macOS run `bash packaging/build.sh`. Both call PyInstaller with
+`packaging/uniqloner.spec` and leave a zip in the repo root. Pushing a `v*` tag runs
+`.github/workflows/release.yml`, which builds both platforms and attaches the zips
+to the GitHub release.

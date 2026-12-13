@@ -31,6 +31,9 @@ dev = [
     "mypy>=1.10",
     "ruff>=0.5",
 ]
+build = [
+    "pyinstaller>=6.0",
+]
 
 [project.scripts]
 uniqloner = "uniqloner.cli:main"
