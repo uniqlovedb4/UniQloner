@@ -11,8 +11,8 @@ python -m PyInstaller --noconfirm --clean packaging/uniqloner.spec
 
 mkdir -p packaging/release
 cp dist/UniQloner packaging/release/UniQloner
+chmod 755 packaging/release/UniQloner
 cp packaging/README.txt packaging/release/README.txt
-cp packaging/UniQloner.bat packaging/release/UniQloner.bat
 cp packaging/env.example packaging/release/.env.example
 
 version="$(python -c 'import uniqloner; print(uniqloner.__version__)' 2>/dev/null || true)"

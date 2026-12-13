@@ -110,6 +110,20 @@ above you; those are skipped with a warning.
 130  You pressed Ctrl+C.
 
 
-8. WHERE TO REPORT BUGS
+8. LINUX AND MACOS
+
+The Linux and macOS zips hold no .bat file, only the executable named UniQloner.
+Open a terminal in the folder where you extracted it, then:
+
+  chmod +x ./UniQloner
+  ./UniQloner --help
+  ./UniQloner clone --source <source server ID> --dest <destination server ID>
+
+The token goes in a file named .env beside the executable, exactly as in
+section 4. Everything in sections 5, 6 and 7 applies unchanged; read
+UniQloner.bat as ./UniQloner.
+
+
+9. WHERE TO REPORT BUGS
 
 https://github.com/uniqlovedb4/UniQloner/issues
